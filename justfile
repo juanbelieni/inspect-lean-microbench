@@ -1,7 +1,7 @@
 kimina-dotend-path := "./kimina.env"
 set dotenv-path := "./kimina.env"
 
-model := "openrouter/google/gemini-2.0-flash-001"
+model := "openrouter/openai/gpt-5-mini"
 
 serve-kimina engine="podman":
   {{ engine }} run \
@@ -14,5 +14,12 @@ serve-kimina engine="podman":
 
 eval:
   uv run \
-  inspect eval tasks/lean_theorems.py \
+    inspect eval \
+    tasks/lean_benchmark.py@prove_lean_theorems \
+    --model {{ model }}
+
+eval-hard:
+  uv run \
+    inspect eval \
+    tasks/lean_benchmark.py@prove_lean_theorems_hard \
     --model {{ model }}
